@@ -42,31 +42,23 @@ public final class PlayerConfiguration {
 
     public static PlayerConfiguration forCharacter(PlayerCharacter character) {
         return switch (character) {
-            case FEMALE -> new PlayerConfiguration(
-                    PlayerCharacter.FEMALE,
-                    "Female Survivor",
-                    "/assets/player/DeadZone_Female_Production_Assets/JSON/",
-                    290.0,
-                    2100.0,
-                    2500.0,
-                    1400.0,
-                    -520.0,
-                    1350.0,
-                    1.0
-            );
-            case MALE -> new PlayerConfiguration(
-                    PlayerCharacter.MALE,
-                    "Male Survivor",
-                    "/assets/player/DeadZone_Player_Production_Assets/JSON/",
-                    290.0,
-                    2100.0,
-                    2500.0,
-                    1400.0,
-                    -520.0,
-                    1350.0,
-                    1.0
-            );
+            case FEMALE -> survivor(character, "Female Survivor",
+                    "/assets/player/DeadZone_Female_Production_Assets/JSON/");
+            case MALE -> survivor(character, "Male Survivor",
+                    "/assets/player/DeadZone_Player_Production_Assets/JSON/");
         };
+    }
+
+    /** Both survivors share every gameplay value; only their name and artwork differ. */
+    private static PlayerConfiguration survivor(PlayerCharacter character, String displayName, String atlasBasePath) {
+        return new PlayerConfiguration(character, displayName, atlasBasePath,
+                290.0,    // max move speed
+                2100.0,   // ground acceleration
+                2500.0,   // ground deceleration
+                1400.0,   // air acceleration
+                -520.0,   // jump velocity
+                1350.0,   // gravity
+                1.0);     // sprite scale
     }
 
     public PlayerCharacter getCharacter() {
