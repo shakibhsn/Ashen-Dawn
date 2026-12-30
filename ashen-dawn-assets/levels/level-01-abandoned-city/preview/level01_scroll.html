@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ASHEN DAWN - Level 1 scroll preview</title>
+<style>
+body{margin:0;background:#111;color:#ccc;font:14px sans-serif;text-align:center}
+canvas{max-width:100%;background:#222}
+#status{padding:6px;font-weight:bold}
+#problems{max-width:1280px;margin:0 auto;text-align:left;color:#ff9c9c;font:13px monospace;white-space:pre-wrap;word-break:break-all}
+</style></head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="status">Scripts are not running in this viewer. Open this file in Edge, Chrome or Firefox.</div>
+<div>Left/Right or A/D: walk &middot; Space: auto-scroll on/off &middot; F: effects on/off &middot; G: ground line (y=580)</div>
+<div id="problems"></div>
+<script>
+const L = '../', P = '../../../../src/main/resources/assets/player/';
+const assets = [], problems = [];
+
+// Every image is declared with the size it must have. Nothing is substituted if it fails.
+function asset(path, w, h) {
+  const a = { path, w, h, img: new Image(), bad: false };
+  assets.push(a);
+  return a;
+}
+const lv = (name, w = 1280, h = 720) => asset(L + name + '.png', w, h);
+
+const sky = lv('background/bg_sky_dawn'), far = lv('background/bg_skyline_far'),
+      mid = lv('midground/midground_city_v2'), fg = lv('foreground/foreground_debris');
+const ground = ['ground/ground_road_layer_v2', 'ground/ground_road_var_cracked',
+                'ground/ground_road_var_overgrown', 'ground/ground_road_var_stones'].map(n => lv(n));
+
+// name, file width, file height, world x, scale, content bottom inside the file, baseline on screen
+const props = [
+  ['abandoned_car', 536, 183, 120, .6, 175, 562], ['traffic_cone_v2', 100, 130, 520, .45, 120, 566],
+  ['metal_barrels_v2', 240, 210, 760, .5, 196, 558], ['road_barricade', 276, 162, 1100, .55, 154, 564],
+  ['wooden_crates_v2', 260, 220, 1560, .5, 204, 558], ['damaged_car', 536, 176, 1900, .6, 168, 562],
+  ['fire_hydrant_v2', 110, 150, 2400, .5, 138, 556], ['garbage_pile', 276, 201, 2750, .45, 193, 558],
+  ['broken_concrete_wall_v2', 280, 190, 3200, .6, 174, 558], ['trash_bin_v2', 180, 120, 3650, .5, 108, 560],
+  ['road_debris_v2', 240, 110, 4100, .55, 99, 566]
+].map(([n, w, h, x, scale, bottom, base]) => ({ a: lv('objects/obj_' + n, w, h), x, scale, bottom, base }));
+
+const fire = lv('effects/fx_small_fire_anim_strip', 1440, 220), smoke = lv('effects/fx_smoke', 280, 360),
+      fog = lv('effects/fx_ground_fog', 1280, 260), ash = lv('effects/fx_floating_ash', 512, 512),
+      dust = lv('effects/fx_dust_particles', 512, 512);
+const girl = asset(P + 'DeadZone_Female_Production_Assets/Idle/player_idle_strip.png', 576, 144),  // 6 frames of 96x144
+      boy = asset(P + 'DeadZone_Player_Production_Assets/Idle/player_idle_strip.png', 384, 144);    // 4 frames of 96x144
+
+const c = document.getElementById('c'), g = c.getContext('2d');
+const statusBox = document.getElementById('status'), problemBox = document.getElementById('problems');
+const WORLD = 5120, keys = {};
+const q = new URLSearchParams(location.search);
+let cam = +q.get('x') || 0, auto = !q.has('x'), fx = true, line = false, last = null, loaded = 0, failed = 0;
+
+function report(text) {
+  if (problems.includes(text)) return;
+  problems.push(text);
+  problemBox.textContent = 'page opened from: ' + location.href + '\n' + problems.join('\n');
+}
+function showStatus(done) {
+  statusBox.textContent = (done ? 'Assets: ' : 'Loading: ') + loaded + ' of ' + assets.length + ' loaded, ' + failed + ' failed';
+  statusBox.style.color = failed ? '#ff9c9c' : done ? '#9cff9c' : '#ccc';
+}
+
+function load(a) {
+  return new Promise(resolve => {
+    const finish = ok => {
+      clearTimeout(timer);
+      a.img.onload = a.img.onerror = null;
+      if (ok && a.img.naturalWidth === a.w && a.img.naturalHeight === a.h) loaded++;
+      else {
+        a.bad = true; failed++;
+        report(ok ? 'WRONG SIZE  ' + a.path + '  is ' + a.img.naturalWidth + 'x' + a.img.naturalHeight + ', expected ' + a.w + 'x' + a.h
+                  : 'NOT LOADED  ' + a.path + '\n            looked at: ' + a.img.src);
+      }
+      showStatus(false);
+      resolve();
+    };
+    const timer = setTimeout(() => finish(false), 15000);
+    a.img.onload = () => finish(true);
+    a.img.onerror = () => finish(false);
+    a.img.src = (window.EMBEDDED && window.EMBEDDED[a.path]) || a.path;
+  });
+}
+
+const ready = a => !a.bad && a.img.complete && a.img.naturalWidth > 0;
+function draw(a, ...args) {
+  if (!ready(a)) return;
+  try { g.drawImage(a.img, ...args); }
+  catch (e) { a.bad = true; report('DRAW ERROR  ' + a.path + '  ' + e.message); }
+}
+
+const mod = (v, m) => ((v % m) + m) % m;
+function tile(a, off, y = 0) { for (let x = -mod(off, a.w); x < 1280; x += a.w) draw(a, Math.round(x), y); }
+
+onkeydown = e => {
+  keys[e.code] = true;
+  if (e.code === 'Space') { auto = !auto; e.preventDefault(); }
+  if (e.code.startsWith('Arrow')) e.preventDefault();
+  if (e.code === 'KeyF') fx = !fx;
+  if (e.code === 'KeyG') line = !line;
+};
+onkeyup = e => keys[e.code] = false;
+onblur = () => { for (const k in keys) keys[k] = false; };
+
+function scene(t) {
+  g.clearRect(0, 0, 1280, 720);
+  tile(sky, cam * .05); tile(far, cam * .25); tile(mid, cam);
+  // ground moves with the midground: their sidewalk joints have to stay lined up
+  for (let i = Math.floor(cam / 1280); i * 1280 < cam + 1280; i++) draw(ground[mod(i, 4)], Math.round(i * 1280 - cam), 0);
+  for (const p of props) {
+    const sx = mod(p.x - cam + 600, WORLD) - 600;
+    draw(p.a, sx, p.base - p.bottom * p.scale, p.a.w * p.scale, p.a.h * p.scale);
+  }
+  if (fx) {
+    draw(fire, (Math.floor(t / 90) % 8) * 180, 0, 180, 220, mod(820 - cam + 600, WORLD) - 600, 414, 90, 110);
+    const rise = (t / 4000) % 1;
+    g.globalAlpha = .7 * Math.sin(Math.PI * rise);
+    draw(smoke, mod(2000 - cam + 600, WORLD) - 600, 330 - rise * 80, 140, 180);
+    g.globalAlpha = 1;
+  }
+  draw(girl, (Math.floor(t / 160) % 6) * 96, 0, 96, 144, 500, 580 - 142, 96, 144);
+  draw(boy, (Math.floor(t / 200) % 4) * 96, 0, 96, 144, 660, 580 - 71, 48, 72);
+  tile(fg, cam * 1.25);
+  if (fx) {
+    g.globalAlpha = .45; tile(fog, cam * 1.1 + t / 60, 400);
+    g.globalAlpha = .4;
+    for (const [a, v, fall] of [[ash, 20, 18], [dust, 35, 6]])
+      for (let x = -mod(cam * 1.1 + t * v / 1000, 512); x < 1280; x += 512)
+        for (let y = mod(t * fall / 1000, 512) - 512; y < 720; y += 512) draw(a, x, y);
+    g.globalAlpha = 1;
+  }
+  if (line) { g.fillStyle = '#f0f'; g.fillRect(0, 580, 1280, 1); }
+
+  const bad = assets.filter(a => a.bad);
+  if (bad.length) {
+    g.fillStyle = 'rgba(0,0,0,.82)'; g.fillRect(10, 10, 1260, 34 + 18 * bad.length);
+    g.fillStyle = '#ff9c9c'; g.font = '13px monospace';
+    g.fillText(bad.length + ' asset(s) not drawn:', 20, 32);
+    bad.forEach((a, i) => g.fillText(a.path, 20, 52 + 18 * i));
+  }
+}
+
+function frame(t) {
+  requestAnimationFrame(frame);   // scheduled first, so an error below cannot stop the animation
+  const dt = last === null ? 0 : Math.max(0, Math.min(.05, (t - last) / 1000));
+  last = t;
+  const dir = ((keys.ArrowRight || keys.KeyD) ? 1 : 0) - ((keys.ArrowLeft || keys.KeyA) ? 1 : 0);
+  if (dir) auto = false;
+  cam += dt * (dir * 300 + (auto ? 90 : 0));
+  try { scene(t); }
+  catch (e) { g.globalAlpha = 1; report('FRAME ERROR  ' + e.message); }
+}
+
+showStatus(false);
+Promise.all(assets.map(load)).then(() => { showStatus(true); requestAnimationFrame(frame); });
+</script>
+</body></html>
