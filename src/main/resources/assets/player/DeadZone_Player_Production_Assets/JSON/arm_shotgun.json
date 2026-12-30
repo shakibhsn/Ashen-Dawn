@@ -1,0 +1,45 @@
+{
+  "weapon": "shotgun",
+  "facing": "right",
+  "image": "../Weapons/arm_shotgun.png",
+  "size": [
+    48,
+    10
+  ],
+  "image_2x": "../Weapons/arm_shotgun@2x.png",
+  "size_2x": [
+    96,
+    20
+  ],
+  "shoulder_pivot": {
+    "x": 0.0,
+    "y": 7.25
+  },
+  "muzzle": {
+    "x": 37.5,
+    "y": 3.25
+  },
+  "shoulder_pivot_2x": {
+    "x": 0.0,
+    "y": 14.5
+  },
+  "muzzle_2x": {
+    "x": 75.0,
+    "y": 6.5
+  },
+  "muzzle_from_pivot": {
+    "dx": 37.5,
+    "dy": -4.0
+  },
+  "rotation": {
+    "pivot": "shoulder_pivot",
+    "suggested_range_deg": [
+      -60,
+      60
+    ],
+    "note": "rotate the image around shoulder_pivot; the muzzle follows: mx = px + dx*cos(a) - dy*sin(a), my = py + dx*sin(a) + dy*cos(a)"
+  },
+  "arm_scale_vs_body": 0.625,
+  "gun_scale_vs_body": 0.833,
+  "source": "arm: your Shoot drawing; gun: your sheet weapon-arm component 60"
+}

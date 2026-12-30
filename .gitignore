@@ -1,0 +1,8 @@
+# build output
+target/
+
+# machine-specific editor tool hooks
+.github/modernize/
+
+# generated: rebuild with node tools/BuildStandalone.js (from ashen-dawn-assets/)
+ashen-dawn-assets/levels/*/preview/*_standalone.html

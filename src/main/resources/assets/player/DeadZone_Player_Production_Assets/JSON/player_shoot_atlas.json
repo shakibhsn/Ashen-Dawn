@@ -1,0 +1,59 @@
+{
+  "image": "../Shoot/player_shoot_strip.png",
+  "animation": "shoot",
+  "loop": false,
+  "frame_count": 2,
+  "frame_width": 96,
+  "frame_height": 144,
+  "strip_size": [
+    192,
+    144
+  ],
+  "facing": "right",
+  "baseline_y": 142,
+  "anchor": {
+    "x": 48,
+    "y": 142
+  },
+  "display_scale": 0.5,
+  "display_size": [
+    48,
+    72
+  ],
+  "hitbox_display": {
+    "width": 30,
+    "height": 66,
+    "note": "unchanged; bottom-centre of hitbox = anchor"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "shoot_00",
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 70,
+      "weapon_socket": {
+        "x": 79,
+        "y": 63
+      },
+      "file": "../Shoot/frames/shoot_00.png"
+    },
+    {
+      "index": 1,
+      "name": "shoot_01",
+      "x": 96,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 90,
+      "weapon_socket": {
+        "x": 77.4,
+        "y": 62.6
+      },
+      "file": "../Shoot/frames/shoot_01.png"
+    }
+  ],
+  "notes": "Body has no gun and no aiming forearm: draw the weapon-arm sprite with its shoulder_pivot on weapon_socket. Frame 0 = aim, frame 1 = recoil (upper body 1.6 px back, 0.4 px up; legs pixel-identical)."
+}

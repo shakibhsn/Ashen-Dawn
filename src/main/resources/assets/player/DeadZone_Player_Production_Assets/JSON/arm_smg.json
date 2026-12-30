@@ -1,0 +1,45 @@
+{
+  "weapon": "smg",
+  "facing": "right",
+  "image": "../Weapons/arm_smg.png",
+  "size": [
+    36,
+    10
+  ],
+  "image_2x": "../Weapons/arm_smg@2x.png",
+  "size_2x": [
+    72,
+    20
+  ],
+  "shoulder_pivot": {
+    "x": 0.0,
+    "y": 7.25
+  },
+  "muzzle": {
+    "x": 34.0,
+    "y": 4.0
+  },
+  "shoulder_pivot_2x": {
+    "x": 0.0,
+    "y": 14.5
+  },
+  "muzzle_2x": {
+    "x": 68.0,
+    "y": 8.0
+  },
+  "muzzle_from_pivot": {
+    "dx": 34.0,
+    "dy": -3.25
+  },
+  "rotation": {
+    "pivot": "shoulder_pivot",
+    "suggested_range_deg": [
+      -60,
+      60
+    ],
+    "note": "rotate the image around shoulder_pivot; the muzzle follows: mx = px + dx*cos(a) - dy*sin(a), my = py + dx*sin(a) + dy*cos(a)"
+  },
+  "arm_scale_vs_body": 0.625,
+  "gun_scale_vs_body": 1.0,
+  "source": "arm: your Shoot drawing; gun: your sheet weapon-arm component 54"
+}

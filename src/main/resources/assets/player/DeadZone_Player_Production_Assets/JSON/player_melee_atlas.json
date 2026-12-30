@@ -1,0 +1,77 @@
+{
+  "image": "../Melee/player_melee_strip.png",
+  "animation": "melee",
+  "loop": false,
+  "frame_count": 4,
+  "frame_width": 96,
+  "frame_height": 144,
+  "strip_size": [
+    384,
+    144
+  ],
+  "facing": "right",
+  "baseline_y": 142,
+  "anchor": {
+    "x": 48,
+    "y": 142
+  },
+  "display_scale": 0.5,
+  "display_size": [
+    48,
+    72
+  ],
+  "hitbox_display": {
+    "width": 30,
+    "height": 66,
+    "note": "unchanged; bottom-centre of hitbox = anchor"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "melee_00",
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 120,
+      "phase": "anticipation",
+      "file": "../Melee/frames/melee_00.png"
+    },
+    {
+      "index": 1,
+      "name": "melee_01",
+      "x": 96,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 70,
+      "phase": "strike",
+      "hit_active": true,
+      "file": "../Melee/frames/melee_01.png"
+    },
+    {
+      "index": 2,
+      "name": "melee_02",
+      "x": 192,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 90,
+      "phase": "follow_through",
+      "hit_active": true,
+      "file": "../Melee/frames/melee_02.png"
+    },
+    {
+      "index": 3,
+      "name": "melee_03",
+      "x": 288,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 140,
+      "phase": "recovery",
+      "file": "../Melee/frames/melee_03.png"
+    }
+  ],
+  "notes": "Anticipation (fist cocked), strike (downward swipe), follow-through (arm thrown through), recovery (settle). Empty-handed to match the no-weapon rule; draw fx/fx_melee_slash.png on the strike/follow-through frames."
+}

@@ -1,0 +1,53 @@
+{
+  "image": "../Hurt/player_hurt_strip.png",
+  "animation": "hurt",
+  "loop": false,
+  "frame_count": 2,
+  "frame_width": 96,
+  "frame_height": 144,
+  "strip_size": [
+    192,
+    144
+  ],
+  "facing": "right",
+  "baseline_y": 142,
+  "anchor": {
+    "x": 48,
+    "y": 142
+  },
+  "display_scale": 0.5,
+  "display_size": [
+    48,
+    72
+  ],
+  "hitbox_display": {
+    "width": 30,
+    "height": 66,
+    "note": "unchanged; bottom-centre of hitbox = anchor"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "hurt_00",
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 90,
+      "root_motion_x": 0,
+      "file": "../Hurt/frames/hurt_00.png"
+    },
+    {
+      "index": 1,
+      "name": "hurt_01",
+      "x": 96,
+      "y": 0,
+      "width": 96,
+      "height": 144,
+      "duration_ms": 140,
+      "root_motion_x": -3,
+      "file": "../Hurt/frames/hurt_01.png"
+    }
+  ],
+  "notes": "Impact flinch, then knocked back: frame 1 is drawn 3 px further back (left) inside the cell. If you also move the entity, use root_motion_x and keep the sprite offset in mind."
+}

@@ -1,0 +1,89 @@
+{
+  "image": "../Death/player_death_strip.png",
+  "animation": "death",
+  "loop": false,
+  "frame_count": 6,
+  "frame_width": 192,
+  "frame_height": 144,
+  "strip_size": [
+    1152,
+    144
+  ],
+  "facing": "right",
+  "baseline_y": 142,
+  "anchor": {
+    "x": 96,
+    "y": 142
+  },
+  "display_scale": 0.5,
+  "display_size": [
+    96,
+    72
+  ],
+  "hitbox_display": {
+    "width": 30,
+    "height": 66
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "death_00",
+      "x": 0,
+      "y": 0,
+      "width": 192,
+      "height": 144,
+      "duration_ms": 110,
+      "file": "../Death/frames/death_00.png"
+    },
+    {
+      "index": 1,
+      "name": "death_01",
+      "x": 192,
+      "y": 0,
+      "width": 192,
+      "height": 144,
+      "duration_ms": 110,
+      "file": "../Death/frames/death_01.png"
+    },
+    {
+      "index": 2,
+      "name": "death_02",
+      "x": 384,
+      "y": 0,
+      "width": 192,
+      "height": 144,
+      "duration_ms": 120,
+      "file": "../Death/frames/death_02.png"
+    },
+    {
+      "index": 3,
+      "name": "death_03",
+      "x": 576,
+      "y": 0,
+      "width": 192,
+      "height": 144,
+      "duration_ms": 150,
+      "file": "../Death/frames/death_03.png"
+    },
+    {
+      "index": 4,
+      "name": "death_04",
+      "x": 768,
+      "y": 0,
+      "width": 192,
+      "height": 144,
+      "duration_ms": 220,
+      "file": "../Death/frames/death_04.png"
+    },
+    {
+      "index": 5,
+      "name": "death_05",
+      "x": 960,
+      "y": 0,
+      "width": 192,
+      "height": 144,
+      "duration_ms": 600,
+      "file": "../Death/frames/death_05.png"
+    }
+  ]
+}

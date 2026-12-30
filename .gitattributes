@@ -1,0 +1,2 @@
+# keep every file byte-exact, so a rollback restores exactly what was committed
+* -text
