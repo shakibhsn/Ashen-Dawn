@@ -1,0 +1,36 @@
+Create a 2D game sprite animation strip of the exact character in the attached reference images. This is an existing approved character. Reproduce her, do not redesign her.
+
+CHARACTER, keep all of it: young woman with very long, wavy, dark brown-black hair falling to the lower back, partly tied back with a small cream-white hair clip; warm tan skin; cream off-white long tunic jacket reaching mid-thigh, open in a slit below the belt, sleeves rolled to the elbows; thin dark belt at the waist; black backpack straps over the shoulders; black fingerless gloves; loose dark brown-black trousers gathered at the ankles; cream and beige sneakers. Same head-to-body proportion as the reference.
+
+STYLE: identical to the reference. Thick dark outline around the whole figure, flat cel shading with a few hard-edged shadow tones, same muted palette and light weathering on the clothes, same level of detail. Not pixel art, not painterly, not 3D, not photorealistic.
+
+ANIMATION: unarmed crouch, side view facing RIGHT, 6 frames from standing to a low crouch:
+1. Standing, the same stance as the idle reference.
+2. Knees start to bend, head lowers slightly.
+3. Hips move back and down, torso leans a little forward.
+4. Halfway crouch.
+5. Almost fully down.
+6. Lowest pose: a balanced, alert crouch on the balls of both feet, knees bent deeply, rear knee near the ground but not resting on it, torso leaning forward, head up and eyes looking ahead, arms relaxed and close to the knees. Empty hands.
+
+The long hair and the bottom of the jacket settle gradually as she lowers, without covering her face, changing length or dropping below the sole line.
+
+CONSISTENCY, required in all 6 frames:
+- Same head size, limb lengths, torso length, body width and outline weight. She gets lower only by bending the knees, hips and back, never by being scaled down or squashed.
+- Both feet stay planted in the positions they have in frame 1. No step, no lift, no horizontal sliding, no change of camera or viewpoint.
+- Even, smooth progression: each frame is a small step lower than the one before, and no frame rises again.
+- Frame 6 is a stable, balanced pose that can be held still for a long time, with the weight over the feet.
+- The sequence is also played backwards (6 to 1) to stand up, so it must read naturally in both directions. No motion lines, dust or one-way secondary motion.
+
+SIZE, measured from the soles to the top of the hair, given as final game size and as canvas size (6x):
+- Frame 1: about 132 px (792 px on canvas).
+- Frame 2: about 127 px (762).
+- Frame 3: about 120 px (720).
+- Frame 4: about 113 px (678).
+- Frame 5: about 107 px (642).
+- Frame 6: about 104 px (624), and always within 100 to 108 px (600 to 648).
+
+LAYOUT: canvas exactly 5184 x 864 px, one horizontal row of 6 cells of 864 x 864 px. One complete figure per cell, never touching or crossing a cell edge. In every cell the anchor point is at x = 432, y = 852, measured from the cell top left corner (this is (72, 142) in the final 144 x 144 cell). The soles rest on the line y = 852 in all 6 frames. Her body is centred over x = 432.
+
+BACKGROUND: completely flat solid magenta #FF00FF. No ground, no drop shadow, no scenery, no text, no frame numbers, no cell borders.
+
+DO NOT add any weapon. No rifle, gun, knife, stick or anything held. Both hands are empty.

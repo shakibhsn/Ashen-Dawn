@@ -1,12 +1,12 @@
 # Unarmed crouch strips: generation prompts
 
-Two separate prompts, one per survivor. **Nothing has been generated or integrated.** Each result comes back for review and approval before it enters the game.
+Two separate prompts, one per survivor. **Prompts approved. No artwork has been generated or integrated yet.** Copy-and-paste versions are in `ashen-dawn-assets/characters/crouch/<male|female>/prompt.txt`. Each result comes back for review before it enters the game.
 
 ## How to use
 
 1. Attach the reference images listed with each prompt. The generator must see the approved art; the text alone will not reproduce the character.
 2. Generate one survivor at a time.
-3. A generator will not produce exact 144 px cells. Ask for the strip at 6x (5184 x 864, six 864 x 864 cells). It is cut, keyed and scaled down afterwards.
+3. A generator will not produce exact 144 px cells, so each prompt asks for the strip at exactly 6x (5184 x 864). Scaling by 1/6 then gives the final cells, with the anchor at (72, 142). If the output has another size or misses the guide positions, each frame is aligned so its soles sit on y = 142, without redrawing anything.
 4. Keep the untouched output. Processing works on a copy.
 
 ## Acceptance checklist (both characters)
@@ -14,11 +14,12 @@ Two separate prompts, one per survivor. **Nothing has been generated or integrat
 - Same face, hair, clothes, colours, proportions and outline weight as the references. No redesign.
 - No weapon, no tool, nothing held.
 - Facing right in all six frames.
-- Feet stay on the same ground line and do not slide.
-- Frame 1 matches the idle stance. Frame 6 is the lowest pose.
-- Lowest pose: top of the hair is about 100 to 108 px above the feet in the final 144 px cell (standing is about 132 px). The crouch hitbox is 104 px.
-- The frames read well played backwards, because that is how the character stands up.
-- Both characters reach a similar crouch height, so neither looks harder to hit.
+- Anchor (72, 142): soles on y = 142 in all six frames of the final 144 x 144 cells.
+- Feet stay planted: the same horizontal position in all six frames, no sliding.
+- Frame 1 matches the idle stance and is about 132 px tall. Frame 6 is the lowest pose, stable and balanced.
+- Lowest pose: 100 to 108 px from soles to top of hair, aiming for 104 px (the crouch hitbox). The two characters differ by no more than about 4 px.
+- Body proportions and size are the same in every frame.
+- Height falls in every frame, with no jumps. The strip also reads smoothly played backwards, which is how the character stands up.
 
 ---
 
@@ -40,7 +41,22 @@ Two separate prompts, one per survivor. **Nothing has been generated or integrat
 > 5. Almost fully down.
 > 6. Lowest pose: a balanced, alert crouch on the balls of both feet, knees bent deeply, rear knee near the ground but not resting on it, torso leaning forward, head up and eyes looking ahead, arms relaxed and close to the knees. Empty hands.
 >
-> LAYOUT: one horizontal row of 6 equal square cells, total 5184 x 864 px. One complete figure per cell, centred horizontally, never touching or crossing a cell edge. The soles of the feet sit on the same baseline in every cell, 12 px above the bottom of the cell. The feet stay planted. The character keeps the same size in every cell; he gets lower only because he bends, never because he is drawn smaller.
+> CONSISTENCY, required in all 6 frames:
+> - Same head size, limb lengths, torso length, body width and outline weight. He gets lower only by bending the knees, hips and back, never by being scaled down or squashed.
+> - Both feet stay planted in the positions they have in frame 1. No step, no lift, no horizontal sliding, no change of camera or viewpoint.
+> - Even, smooth progression: each frame is a small step lower than the one before, and no frame rises again.
+> - Frame 6 is a stable, balanced pose that can be held still for a long time, with the weight over the feet.
+> - The sequence is also played backwards (6 to 1) to stand up, so it must read naturally in both directions. No motion lines, dust or one-way secondary motion.
+>
+> SIZE, measured from the soles to the top of the hair, given as final game size and as canvas size (6x):
+> - Frame 1: about 132 px (792 px on canvas).
+> - Frame 2: about 127 px (762).
+> - Frame 3: about 120 px (720).
+> - Frame 4: about 113 px (678).
+> - Frame 5: about 107 px (642).
+> - Frame 6: about 104 px (624), and always within 100 to 108 px (600 to 648).
+>
+> LAYOUT: canvas exactly 5184 x 864 px, one horizontal row of 6 cells of 864 x 864 px. One complete figure per cell, never touching or crossing a cell edge. In every cell the anchor point is at x = 432, y = 852, measured from the cell top left corner (this is (72, 142) in the final 144 x 144 cell). The soles rest on the line y = 852 in all 6 frames. His body is centred over x = 432.
 >
 > BACKGROUND: completely flat solid magenta #FF00FF. No ground, no drop shadow, no scenery, no text, no frame numbers, no cell borders.
 >
@@ -68,9 +84,24 @@ Two separate prompts, one per survivor. **Nothing has been generated or integrat
 > 5. Almost fully down.
 > 6. Lowest pose: a balanced, alert crouch on the balls of both feet, knees bent deeply, rear knee near the ground but not resting on it, torso leaning forward, head up and eyes looking ahead, arms relaxed and close to the knees. Empty hands.
 >
-> The long hair and the bottom of the jacket settle naturally as she lowers, without covering her face or changing length.
+> The long hair and the bottom of the jacket settle gradually as she lowers, without covering her face, changing length or dropping below the sole line.
 >
-> LAYOUT: one horizontal row of 6 equal square cells, total 5184 x 864 px. One complete figure per cell, centred horizontally, never touching or crossing a cell edge. The soles of the feet sit on the same baseline in every cell, 12 px above the bottom of the cell. The feet stay planted. The character keeps the same size in every cell; she gets lower only because she bends, never because she is drawn smaller.
+> CONSISTENCY, required in all 6 frames:
+> - Same head size, limb lengths, torso length, body width and outline weight. She gets lower only by bending the knees, hips and back, never by being scaled down or squashed.
+> - Both feet stay planted in the positions they have in frame 1. No step, no lift, no horizontal sliding, no change of camera or viewpoint.
+> - Even, smooth progression: each frame is a small step lower than the one before, and no frame rises again.
+> - Frame 6 is a stable, balanced pose that can be held still for a long time, with the weight over the feet.
+> - The sequence is also played backwards (6 to 1) to stand up, so it must read naturally in both directions. No motion lines, dust or one-way secondary motion.
+>
+> SIZE, measured from the soles to the top of the hair, given as final game size and as canvas size (6x):
+> - Frame 1: about 132 px (792 px on canvas).
+> - Frame 2: about 127 px (762).
+> - Frame 3: about 120 px (720).
+> - Frame 4: about 113 px (678).
+> - Frame 5: about 107 px (642).
+> - Frame 6: about 104 px (624), and always within 100 to 108 px (600 to 648).
+>
+> LAYOUT: canvas exactly 5184 x 864 px, one horizontal row of 6 cells of 864 x 864 px. One complete figure per cell, never touching or crossing a cell edge. In every cell the anchor point is at x = 432, y = 852, measured from the cell top left corner (this is (72, 142) in the final 144 x 144 cell). The soles rest on the line y = 852 in all 6 frames. Her body is centred over x = 432.
 >
 > BACKGROUND: completely flat solid magenta #FF00FF. No ground, no drop shadow, no scenery, no text, no frame numbers, no cell borders.
 >
