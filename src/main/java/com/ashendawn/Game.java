@@ -9,6 +9,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
@@ -65,7 +67,7 @@ public final class Game {
         if (!assetProblems.isEmpty()) {
             return;
         }
-        if (!session.isPlaying()) {
+        if (session.isSelecting()) {
             selectScreen.update(deltaSeconds);
         }
         session.update(deltaSeconds);
@@ -74,10 +76,13 @@ public final class Game {
     public void render() {
         if (!assetProblems.isEmpty()) {
             renderAssetProblems();
-        } else if (session.isPlaying()) {
-            renderGameplay(session.player());
-        } else {
+        } else if (session.isSelecting()) {
             selectScreen.render(graphics, session.selection());
+        } else {
+            renderGameplay(session.player());
+            if (session.isGameOver()) {
+                renderGameOver();
+            }
         }
     }
 
@@ -99,6 +104,9 @@ public final class Game {
         graphics.setFill(Color.web("#E0E6ED"));
         graphics.setFont(Font.font(24));
         graphics.fillText(GameConfig.TITLE, 32, 46);
+        graphics.setFont(Font.font(20));   // temporary text display until the HUD phase
+        graphics.fillText("HP " + player.health().current() + " / " + player.health().max()
+                + (session.isDebug() ? "     DEBUG: F4 damage" : ""), 250, 46);
         graphics.setFont(Font.font(15));
         graphics.setFill(Color.web("#C3CBD5"));
         String modeLabel = session.isRunDiagnosticMode()
@@ -112,6 +120,19 @@ public final class Game {
                 32,
                 74
         );
+    }
+
+    private void renderGameOver() {
+        graphics.setFill(Color.web("#0B0E14", 0.65));
+        graphics.fillRect(0, 0, GameConfig.WIDTH, GameConfig.HEIGHT);
+        graphics.save();
+        graphics.setTextAlign(TextAlignment.CENTER);
+        graphics.setFill(Color.web("#E0E6ED"));
+        graphics.setFont(Font.font("System", FontWeight.BOLD, 64));
+        graphics.fillText("GAME OVER", GameConfig.WIDTH / 2.0, 320);
+        graphics.setFont(Font.font(20));
+        graphics.fillText("Press Enter to return to character selection", GameConfig.WIDTH / 2.0, 372);
+        graphics.restore();
     }
 
     private void renderAssetProblems() {

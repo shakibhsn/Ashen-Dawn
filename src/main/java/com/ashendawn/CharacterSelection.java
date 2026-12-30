@@ -12,6 +12,10 @@ public final class CharacterSelection {
         selected = character;
     }
 
+    public void clear() {
+        selected = null;
+    }
+
     public Optional<PlayerCharacter> selected() {
         return Optional.ofNullable(selected);
     }

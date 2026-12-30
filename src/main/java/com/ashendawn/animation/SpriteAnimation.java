@@ -78,6 +78,28 @@ public class SpriteAnimation {
         finished = false;
     }
 
+    /** Plays from the current frame back to the first. Returns true once the first frame has had its time. */
+    public boolean stepBackwards(double deltaSeconds) {
+        finished = false;   // so it can play forwards again if interrupted
+        elapsedTime += deltaSeconds;
+        while (elapsedTime >= frameDurationsSec[currentFrame]) {
+            elapsedTime -= frameDurationsSec[currentFrame];
+            if (currentFrame == 0) {
+                return true;
+            }
+            currentFrame--;
+        }
+        return false;
+    }
+
+    public double getTotalSeconds() {
+        double total = 0;
+        for (double duration : frameDurationsSec) {
+            total += duration;
+        }
+        return total;
+    }
+
     public boolean isFinished() {
         return finished;
     }

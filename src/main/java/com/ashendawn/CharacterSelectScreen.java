@@ -5,6 +5,7 @@ import com.ashendawn.player.PlayerAnimationController;
 import com.ashendawn.player.PlayerCharacter;
 import com.ashendawn.player.PlayerConfiguration;
 import com.ashendawn.player.PlayerMovement;
+import com.ashendawn.player.PlayerState;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -66,7 +67,7 @@ public final class CharacterSelectScreen {
     }
 
     public void update(double deltaSeconds) {
-        previews.values().forEach(p -> p.animation().update(deltaSeconds, p.movement(), p.configuration()));
+        previews.values().forEach(p -> p.animation().update(deltaSeconds, PlayerState.IDLE, 0, p.configuration()));
     }
 
     public void render(GraphicsContext gc, CharacterSelection selection) {

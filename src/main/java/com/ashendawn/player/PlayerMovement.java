@@ -69,6 +69,20 @@ public class PlayerMovement {
         }
     }
 
+    /** Halts horizontal travel at once, for crouching. */
+    void stop() {
+        velocityX = 0.0;
+    }
+
+    /** Sets a burst of horizontal speed that normal deceleration then removes. */
+    void knockBack(double speed) {
+        velocityX = speed;
+    }
+
+    void keepWithin(double minX, double maxX) {
+        x = Math.max(minX, Math.min(x, maxX));
+    }
+
     private static double moveToward(double current, double target, double maxDelta) {
         if (Math.abs(target - current) <= maxDelta) {
             return target;

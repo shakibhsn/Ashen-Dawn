@@ -15,6 +15,7 @@ public final class PlayerConfiguration {
     private final double jumpVelocity;
     private final double gravity;
     private final double spriteScale;
+    private PlayerRules rules = PlayerRules.SURVIVOR;
 
     public PlayerConfiguration(
             PlayerCharacter character,
@@ -59,6 +60,18 @@ public final class PlayerConfiguration {
                 -520.0,   // jump velocity
                 1350.0,   // gravity
                 1.0);     // sprite scale
+    }
+
+    public PlayerRules rules() {
+        return rules;
+    }
+
+    /** A copy with different rules, used by tests to exercise features that are switched off. */
+    PlayerConfiguration withRules(PlayerRules other) {
+        PlayerConfiguration copy = new PlayerConfiguration(character, displayName, atlasBasePath, maxMoveSpeed,
+                groundAcceleration, groundDeceleration, airAcceleration, jumpVelocity, gravity, spriteScale);
+        copy.rules = other;
+        return copy;
     }
 
     public PlayerCharacter getCharacter() {
