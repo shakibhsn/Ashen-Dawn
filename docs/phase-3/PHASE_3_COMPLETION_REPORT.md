@@ -1,12 +1,23 @@
 # Phase 3 completion report: player system
 
-Branch `phase-3` (from `phase-2`). Local only; nothing pushed. Date: 2026-12-30.
+Built on branch `phase-3`, first pushed to GitHub `main` on 2026-12-30. The crouch integration below is not yet committed.
 
 ## Result
 
-Health, damage, knockback, invulnerability, death, Game Over and return to character selection are working for both survivors. Crouch logic is built and tested but **switched off for both**, waiting for unarmed art.
+Health, damage, knockback, invulnerability, death, Game Over, return to character selection and **crouching** work for both survivors.
 
-87 tests run, 0 failures, 0 errors, 0 skipped (42 earlier, 45 new).
+93 tests run, 0 failures, 0 errors, 0 skipped (42 earlier, 51 new).
+
+## Crouch added after the first report
+
+Approved unarmed strips for both survivors were integrated and crouching was switched on.
+
+- Each frame is 132, 127, 120, 113, 107, 104 px tall for both, with feet that do not move. Each strip was moved down 1 px to match the existing baseline; no pixels were redrawn.
+- Atlas: `JSON/player_crouch_unarmed_atlas.json`, strip: `Crouch/player_crouch_unarmed_strip.png`, in each character folder. The armed female files are kept and not used.
+- Checked in the built game: down, hold, stand up, facing left, and move and jump ignored while down (`screenshots/*_crouch*.jpg`, `previews/*_crouch.gif`).
+- Accepted with approval: in female frames 3 to 6, background shows through a small wedge between the far arm, waist and thigh.
+- Source and processed art: `crouch-art/`.
+- The crouch tests now run on the real art for both survivors.
 
 ## What was built
 
@@ -20,7 +31,7 @@ Health, damage, knockback, invulnerability, death, Game Over and return to chara
 | Game Over | 1 s after the death animation ends; Enter returns to selection with nothing preselected |
 | Mid-air hit or death | The fall finishes first, then the reaction plays |
 | Level ends | A dead body is kept 96 px from either end, so it is never cut off |
-| Crouch | Hold S or Down: no movement or jump, hitbox 132 to 104 px, stands up by playing backwards. **Off** |
+| Crouch | Hold S or Down: no movement or jump, hitbox 132 to 104 px, stands up by playing backwards |
 | F4 | 25 damage, only in debug mode |
 
 Two choices go slightly beyond the plan:
@@ -76,11 +87,9 @@ For later phases: a zombie calls `takeDamage` and tests against `hitbox()`. Weap
 | 18 State priority | `statePriority` |
 | 19 F4 off without debug | `f4DamagesOnlyInDebugMode` |
 
-Additional: `movementAndJumpDoNothingAfterDeath`, `enterDoesNotSkipTheDeathAnimation`, `debugIsOffUnlessAskedFor`, `repeatedDebugDamageIsBlockedByInvulnerability`, `theRunDiagnosticDoesNotFreezeTheHitTimers`, `zeroOrNegativeDamageDoesNothing`, `deathInTheAirFallsFirstThenPlays`, `bothHurtAnimationsFillTheSameReactionTime`, `blinksOnlyWhileInvulnerableAndAlive`, `theHurtReactionIsNeverHiddenByTheBlink`, `crouchingAgainHalfWayUpGoesBackDown`, `hitWhileCrouchingStandsTheHitboxUp`, `crouchIsDisabledForBothCharacters`, `armedCrouchArtIsNeverTheGameplayCrouch`, `crouchCanOnlyBeEnabledWithUnarmedArtForBoth`, `hitboxesOverlapOnlyWhenTheyTouchInside`.
+Additional: `movementAndJumpDoNothingAfterDeath`, `enterDoesNotSkipTheDeathAnimation`, `debugIsOffUnlessAskedFor`, `repeatedDebugDamageIsBlockedByInvulnerability`, `theRunDiagnosticDoesNotFreezeTheHitTimers`, `zeroOrNegativeDamageDoesNothing`, `deathInTheAirFallsFirstThenPlays`, `bothHurtAnimationsFillTheSameReactionTime`, `blinksOnlyWhileInvulnerableAndAlive`, `theHurtReactionIsNeverHiddenByTheBlink`, `crouchingAgainHalfWayUpGoesBackDown`, `hitWhileCrouchingStandsTheHitboxUp`, `bothCharactersCanCrouchWithSixFrames`, `armedCrouchArtIsNeverTheGameplayCrouch`, `crouchCanOnlyBeEnabledWithUnarmedArtForBoth`, `hitboxesOverlapOnlyWhenTheyTouchInside`.
 
-The crouch tests switch crouch on against the female **rifle** strip, inside the test only, because no other crouch art exists. The game never loads it. The crouch look is therefore untested.
-
-Totals by class: CharacterSelection 2, GameConfig 1, GameSession 12, InputManager 3, LevelBoundary 2, PlayerDamageSession 15, Camera 6, LevelAssets 7, Parallax 6, PlayerAnimationController 1, PlayerConfiguration 2, PlayerDamage 30.
+Totals by class: CharacterSelection 2, GameConfig 1, GameSession 12, InputManager 3, LevelBoundary 2, PlayerDamageSession 15, Camera 6, LevelAssets 7, Parallax 6, PlayerAnimationController 1, PlayerConfiguration 2, PlayerDamage 36.
 
 ## Checks in the built game
 
@@ -93,11 +102,10 @@ Totals by class: CharacterSelection 2, GameConfig 1, GameSession 12, InputManage
 
 - `screenshots/`: per survivor, numbered 1 to 8, plus `<survivor>_after_restart` and `release_after_f4`.
 - `previews/`: `male_hurt.gif`, `male_death.gif`, `female_hurt.gif`, `female_death.gif`, each with a timed contact sheet. Recorded from the running game. The blink is visible in the hurt previews.
-- There are no crouch screenshots, since crouch is off.
 
 ## Crouch art
 
-`crouch_prompts.md` holds the two generation prompts. Nothing was generated or integrated.
+`crouch_prompts.md` holds the generation prompts.
 
 ## Known issues (unchanged from earlier phases)
 
@@ -121,11 +129,11 @@ Modified:
 - `src/main/java/com/ashendawn/animation/SpriteAnimation.java`
 - `src/main/java/com/ashendawn/player/`: `Player`, `PlayerAnimationController`, `PlayerConfiguration`, `PlayerMovement` (`.java`)
 
-No assets or existing tests were changed. No files were deleted.
+Apart from the two new crouch strips and atlases, no assets were changed. No earlier tests were changed. No files were deleted.
 
 ## Waiting on you
 
 1. Review of this phase.
-2. Review of the two crouch prompts before any art is generated.
+2. Your own play test of the crouch.
 
 Weapon and zombie work has not been started.

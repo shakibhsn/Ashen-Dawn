@@ -29,7 +29,9 @@ public class CrouchStrip {
         out.mkdirs();
         report.add("Raw: " + rawFile.getName() + " " + raw.getWidth() + "x" + raw.getHeight() + " (read only)");
 
-        BufferedImage keyed = key(raw);
+        // Art already at final size with transparency is copied pixel for pixel; only the baseline is adjusted.
+        boolean native_ = raw.getWidth() == CELL * FRAMES && raw.getHeight() == CELL && raw.getRGB(0, 0) >>> 24 == 0;
+        BufferedImage keyed = native_ ? raw : key(raw);
         List<int[]> figures = figures(keyed);
         check(figures.size() == FRAMES, "six separate figures (found " + figures.size() + ")");
         if (figures.size() != FRAMES) {
@@ -38,8 +40,8 @@ public class CrouchStrip {
         }
 
         boolean exact = raw.getWidth() == 5184 && raw.getHeight() == 864;
-        double scale = exact ? 1.0 / 6 : 132.0 / (figures.get(0)[3] - figures.get(0)[1]);
-        report.add(exact ? "Canvas is exact: scale 1/6, generator positions kept"
+        double scale = native_ ? 1 : exact ? 1.0 / 6 : 132.0 / (figures.get(0)[3] - figures.get(0)[1]);
+        report.add(native_ ? "Final-size transparent strip: pixels copied unchanged, positions kept" : exact ? "Canvas is exact: scale 1/6, generator positions kept"
                 : "Canvas is NOT 5184x864: one scale " + String.format("%.4f", scale)
                 + " for all frames (from frame 1 = 132px), feet centred. Absolute sliding cannot be measured");
 
@@ -47,13 +49,17 @@ public class CrouchStrip {
         int[] heights = new int[FRAMES], left = new int[FRAMES], right = new int[FRAMES], head = new int[FRAMES];
         for (int i = 0; i < FRAMES; i++) {
             int[] f = figures.get(i);
-            BufferedImage small = shrink(keyed.getSubimage(f[0], f[1], f[2] - f[0] + 1, f[3] - f[1] + 1), scale);
+            if (native_) {
+                check(f[0] >= i * CELL && f[2] < (i + 1) * CELL, "frame " + (i + 1) + " stays in its own cell");
+            }
+            BufferedImage small = native_ ? raw.getSubimage(i * CELL, 0, CELL, CELL)
+                    : shrink(keyed.getSubimage(f[0], f[1], f[2] - f[0] + 1, f[3] - f[1] + 1), scale);
             int[] box = bounds(small);
             int[] feet = feet(small, box[3]);
-            int x = exact ? (int) Math.round((f[0] - i * 864) * scale)
+            int x = native_ ? 0 : exact ? (int) Math.round((f[0] - i * 864) * scale)
                     : CELL / 2 - (feet[0] + feet[1]) / 2;
             int y = BASELINE - box[3];
-            boolean fits = x >= 0 && y >= 0 && x + small.getWidth() <= CELL;
+            boolean fits = x >= 0 && box[1] + y >= 0 && x + small.getWidth() <= CELL;
             check(fits, "frame " + (i + 1) + " fits inside its 144px cell");
             Graphics2D g = strip.createGraphics();
             g.setClip(i * CELL, 0, CELL, CELL);

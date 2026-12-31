@@ -27,18 +27,6 @@ class PlayerDamageTest {
         }
     }
 
-    /**
-     * Crouching is off in the game. This switches it on against the female rifle strip, only to prove
-     * the logic works before the unarmed strips exist.
-     */
-    private static Player crouchTestPlayer() {
-        PlayerRules r = PlayerRules.SURVIVOR;
-        PlayerRules on = new PlayerRules(r.maxHealth(), r.hurtSeconds(), r.invulnerabilitySeconds(),
-                r.knockbackSpeed(), r.deathHoldSeconds(), r.deathClearance(), r.standingWidth(),
-                r.standingHeight(), r.crouchHeight(), true, "player_crouch_atlas.json");
-        return new Player(PlayerConfiguration.forCharacter(PlayerCharacter.FEMALE).withRules(on), 1000, GROUND);
-    }
-
     @ParameterizedTest
     @EnumSource(PlayerCharacter.class)
     void damageHurtsAndKnocksAwayFromTheSource(PlayerCharacter chosen) {
@@ -174,9 +162,10 @@ class PlayerDamageTest {
         }
     }
 
-    @Test
-    void crouchStopsMovementAndShrinksTheHitbox() {
-        Player player = crouchTestPlayer();
+    @ParameterizedTest
+    @EnumSource(PlayerCharacter.class)
+    void crouchStopsMovementAndShrinksTheHitbox(PlayerCharacter chosen) {
+        Player player = player(chosen);
         run(player, RIGHT, 30);
         run(player, new PlayerIntent(1, true, true), 1);
         double x = player.getX();
@@ -189,9 +178,10 @@ class PlayerDamageTest {
         assertEquals(player.getCurrentFrameCount() - 1, player.getCurrentFrameIndex());
     }
 
-    @Test
-    void releasingCrouchStandsUpByPlayingBackwards() {
-        Player player = crouchTestPlayer();
+    @ParameterizedTest
+    @EnumSource(PlayerCharacter.class)
+    void releasingCrouchStandsUpByPlayingBackwards(PlayerCharacter chosen) {
+        Player player = player(chosen);
         run(player, CROUCH, 40);
         int lowest = player.getCurrentFrameIndex();
         run(player, PlayerIntent.NONE, 12);
@@ -204,9 +194,10 @@ class PlayerDamageTest {
         assertEquals(GROUND, player.getY());
     }
 
-    @Test
-    void crouchingAgainHalfWayUpGoesBackDown() {
-        Player player = crouchTestPlayer();
+    @ParameterizedTest
+    @EnumSource(PlayerCharacter.class)
+    void crouchingAgainHalfWayUpGoesBackDown(PlayerCharacter chosen) {
+        Player player = player(chosen);
         run(player, CROUCH, 40);
         int lowest = player.getCurrentFrameIndex();
         run(player, PlayerIntent.NONE, 15);
@@ -215,9 +206,10 @@ class PlayerDamageTest {
         assertEquals(lowest, player.getCurrentFrameIndex());
     }
 
-    @Test
-    void crouchInTheAirWaitsForLanding() {
-        Player player = crouchTestPlayer();
+    @ParameterizedTest
+    @EnumSource(PlayerCharacter.class)
+    void crouchInTheAirWaitsForLanding(PlayerCharacter chosen) {
+        Player player = player(chosen);
         run(player, JUMP, 1);
         run(player, CROUCH, 5);
         assertEquals(PlayerState.JUMP, player.getCurrentState());
@@ -225,9 +217,10 @@ class PlayerDamageTest {
         assertEquals(PlayerState.CROUCH, player.getCurrentState());
     }
 
-    @Test
-    void hitWhileCrouchingStandsTheHitboxUp() {
-        Player player = crouchTestPlayer();
+    @ParameterizedTest
+    @EnumSource(PlayerCharacter.class)
+    void hitWhileCrouchingStandsTheHitboxUp(PlayerCharacter chosen) {
+        Player player = player(chosen);
         run(player, CROUCH, 40);
         player.takeDamage(25, 0);
         assertEquals(PlayerState.HURT, player.getCurrentState());
@@ -236,25 +229,22 @@ class PlayerDamageTest {
 
     @ParameterizedTest
     @EnumSource(PlayerCharacter.class)
-    void crouchIsDisabledForBothCharacters(PlayerCharacter chosen) {
+    void bothCharactersCanCrouchWithSixFrames(PlayerCharacter chosen) {
         Player player = player(chosen);
-        assertFalse(player.canCrouch());
+        assertTrue(player.canCrouch());
         run(player, CROUCH, 40);
-        assertEquals(PlayerState.IDLE, player.getCurrentState());
-        assertEquals(132, player.hitbox().height());
-        double x = player.getX();
-        run(player, new PlayerIntent(1, false, true), 30);
-        assertTrue(player.getX() > x, "movement is unaffected while the key is held");
+        assertEquals(6, player.getCurrentFrameCount());
+        assertEquals(5, player.getCurrentFrameIndex());
     }
 
-    @Test
-    void missingCrouchArtIsIgnoredWithoutError() {
+    @ParameterizedTest
+    @EnumSource(PlayerCharacter.class)
+    void missingCrouchArtIsIgnoredWithoutError(PlayerCharacter chosen) {
         PlayerRules r = PlayerRules.SURVIVOR;
-        PlayerRules on = new PlayerRules(r.maxHealth(), r.hurtSeconds(), r.invulnerabilitySeconds(),
+        PlayerRules missing = new PlayerRules(r.maxHealth(), r.hurtSeconds(), r.invulnerabilitySeconds(),
                 r.knockbackSpeed(), r.deathHoldSeconds(), r.deathClearance(), r.standingWidth(),
-                r.standingHeight(), r.crouchHeight(), true, r.crouchAtlas());
-        Player player = new Player(PlayerConfiguration.forCharacter(PlayerCharacter.MALE).withRules(on),
-                1000, GROUND);
+                r.standingHeight(), r.crouchHeight(), true, "no_such_atlas.json");
+        Player player = new Player(PlayerConfiguration.forCharacter(chosen).withRules(missing), 1000, GROUND);
         assertFalse(player.canCrouch());
         run(player, CROUCH, 10);
         assertEquals(PlayerState.IDLE, player.getCurrentState());

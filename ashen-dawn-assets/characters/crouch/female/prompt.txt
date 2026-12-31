@@ -1,6 +1,8 @@
 Create a 2D game sprite animation strip of the exact character in the attached reference images. This is an existing approved character. Reproduce her, do not redesign her.
 
-CHARACTER, keep all of it: young woman with very long, wavy, dark brown-black hair falling to the lower back, partly tied back with a small cream-white hair clip; warm tan skin; cream off-white long tunic jacket reaching mid-thigh, open in a slit below the belt, sleeves rolled to the elbows; thin dark belt at the waist; black backpack straps over the shoulders; black fingerless gloves; loose dark brown-black trousers gathered at the ankles; cream and beige sneakers. Same head-to-body proportion as the reference.
+CHARACTER, keep all of it, exactly as on her character sheet: young woman with very long, wavy, black-brown hair falling to the waist, partly tied back with a cream flower hair clip, loose strands framing the face; large dark brown eyes, defined dark eyebrows, a small earring; warm tan skin; cream kurta-style long tunic with a stand-up collar, a short button placket and gold-brown floral embroidery down the front and along the hem, reaching the knees, with side slits; a loose cream panel with the same embroidery flowing behind her from the shoulders; sleeves rolled to the elbows; black belt with a buckle at the waist; black backpack straps over the shoulders; black fingerless gloves; loose black cargo trousers with a side pocket, gathered at the ankles; cream-white laced sneakers. Same head-to-body proportion as the small sprites on the sheet.
+
+The reference sheet shows her holding a rifle in several poses. Ignore the weapon completely; copy only her face, hair, body and clothing.
 
 STYLE: identical to the reference. Thick dark outline around the whole figure, flat cel shading with a few hard-edged shadow tones, same muted palette and light weathering on the clothes, same level of detail. Not pixel art, not painterly, not 3D, not photorealistic.
 

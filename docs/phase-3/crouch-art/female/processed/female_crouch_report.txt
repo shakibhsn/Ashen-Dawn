@@ -1,0 +1,9 @@
+Raw: female_crouch_raw.png 864x144 (read only)
+Final-size transparent strip: pixels copied unchanged, positions kept
+Frame 1: height 131, feet x 44..99 (spread 55), head width 48
+Frame 2: height 126, feet x 44..99 (spread 55), head width 48
+Frame 3: height 119, feet x 44..99 (spread 55), head width 48
+Frame 4: height 112, feet x 44..99 (spread 55), head width 49
+Frame 5: height 106, feet x 44..99 (spread 55), head width 49
+Frame 6: height 103, feet x 44..99 (spread 55), head width 49
+Measurements: PASS (identity, clothing and face still need a visual check)

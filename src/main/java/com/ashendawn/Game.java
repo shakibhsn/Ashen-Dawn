@@ -100,7 +100,7 @@ public final class Game {
 
     private void renderHud(Player player) {
         graphics.setFill(Color.web("#0B0E14", 0.65));   // keeps the text readable against the bright sky
-        graphics.fillRoundRect(16, 14, 780, 74, 10, 10);
+        graphics.fillRoundRect(16, 14, 900, 74, 10, 10);
         graphics.setFill(Color.web("#E0E6ED"));
         graphics.setFont(Font.font(24));
         graphics.fillText(GameConfig.TITLE, 32, 46);
@@ -111,7 +111,7 @@ public final class Game {
         graphics.setFill(Color.web("#C3CBD5"));
         String modeLabel = session.isRunDiagnosticMode()
                 ? "DIAGNOSTIC STATIONARY RUN (F3 to exit)"
-                : "A/D or Left/Right: Move | Space: Jump | F3: Run Diagnostic";
+                : "A/D or Left/Right: Move | S/Down: Crouch | Space: Jump | F3: Run Diagnostic";
         graphics.fillText(
                 modeLabel + "   |   "
                         + player.getConfiguration().getDisplayName()
