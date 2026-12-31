@@ -1,5 +1,7 @@
 package com.ashendawn.level;
 
+import com.ashendawn.combat.WeaponPickup;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,7 +15,16 @@ public record LevelDefinition(
         List<String> groundSegments,
         List<Layer> frontLayers,
         List<Prop> props,
-        Effects effects) {
+        Effects effects,
+        List<WeaponPickup> weaponPickups) {
+
+    public LevelDefinition {
+        for (WeaponPickup pickup : weaponPickups) {
+            if (pickup.x() < 0 || pickup.x() > width) {
+                throw new IllegalArgumentException("Pickup outside the level: " + pickup);
+            }
+        }
+    }
 
     /** A repeating full-screen layer. A factor of 1.0 moves with the ground. */
     public record Layer(String file, int width, int height, double factor) { }

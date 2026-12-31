@@ -1,0 +1,9 @@
+{
+  "weapon": "smg",
+  "source": "arm_smg@2x.png, gun reduced by tools/FitWeapons",
+  "image_2x": "../Weapons/fitted/arm_smg@2x.png",
+  "size_2x": [57, 20],
+  "shoulder_pivot_2x": {"x": 0.0, "y": 14.5},
+  "muzzle_2x": {"x": 56.9, "y": 8.3},
+  "gun_scale": 0.70
+}

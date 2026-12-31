@@ -1,12 +1,27 @@
 package com.ashendawn;
 
+import com.ashendawn.assets.AssetManager;
+import com.ashendawn.combat.PracticeTarget;
+import com.ashendawn.combat.ProjectileSystem;
+import com.ashendawn.combat.Shot;
+import com.ashendawn.combat.Target;
+import com.ashendawn.combat.WeaponIntent;
+import com.ashendawn.combat.WeaponPickup;
+import com.ashendawn.combat.WeaponType;
 import com.ashendawn.level.Camera;
 import com.ashendawn.level.Level01;
 import com.ashendawn.level.LevelDefinition;
+import com.ashendawn.player.Hitbox;
 import com.ashendawn.player.Player;
 import com.ashendawn.player.PlayerCharacter;
 import com.ashendawn.player.PlayerIntent;
 import javafx.scene.input.KeyCode;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
 
 /**
  * Game state without any drawing: character selection, then gameplay with exactly one player, then Game Over.
@@ -16,14 +31,22 @@ public final class GameSession {
     static final double PLAYER_MARGIN_X = 48.0;
     static final double PLAYER_START_X = 240.0;
     static final int DEBUG_DAMAGE = 25;
+    static final int DEBUG_TARGET_HEALTH = 100;
+    static final double DEBUG_TARGET_DISTANCE = 320;
+    static final double DEBUG_PICKUP_DISTANCE = 140;
 
     private enum Screen { SELECTION, PLAYING, GAME_OVER }
 
     private final InputManager input = new InputManager();
     private final CharacterSelection selection = new CharacterSelection();
-    private final LevelDefinition level = Level01.DEFINITION;
-    private final Camera camera = new Camera(GameConfig.WIDTH, level.width());
+    private final LevelDefinition level;
+    private final Camera camera;
     private Player player;
+    private final ProjectileSystem projectiles = new ProjectileSystem();
+    private final List<Target> targets = new ArrayList<>();
+    private final List<WeaponPickup> pickups = new ArrayList<>();
+    private int debugPickups;
+    private final Predicate<WeaponType> pickupArt;
     private double levelSeconds;
     private boolean runDiagnosticMode;
     private final boolean debug;
@@ -35,7 +58,18 @@ public final class GameSession {
     }
 
     GameSession(boolean debug) {
+        this(debug, Level01.DEFINITION);
+    }
+
+    GameSession(boolean debug, LevelDefinition level) {
+        this(debug, level, type -> AssetManager.resourceExists(WeaponPickup.imagePath(type)));
+    }
+
+    GameSession(boolean debug, LevelDefinition level, Predicate<WeaponType> pickupArt) {
+        this.pickupArt = pickupArt;
         this.debug = debug;
+        this.level = level;
+        this.camera = new Camera(GameConfig.WIDTH, level.width());
     }
 
     public boolean isDebug() {
@@ -57,6 +91,24 @@ public final class GameSession {
 
     public LevelDefinition level() {
         return level;
+    }
+
+    public ProjectileSystem projectiles() {
+        return projectiles;
+    }
+
+    public List<Target> targets() {
+        return Collections.unmodifiableList(targets);
+    }
+
+    /** Puts something in the level that shots can hit. */
+    public void addTarget(Target target) {
+        targets.add(target);
+    }
+
+    /** Weapon pickups still lying in the level. */
+    public List<WeaponPickup> pickups() {
+        return Collections.unmodifiableList(pickups);
     }
 
     public Camera camera() {
@@ -108,7 +160,17 @@ public final class GameSession {
         if (!isSelecting() || !selection.canStart()) {
             return;
         }
+        // a new player brings a new weapon inventory, with full magazines and starting reserves
         player = new Player(selection.selected().orElseThrow(), PLAYER_START_X, GameConfig.GROUND_Y);
+        projectiles.clear();
+        targets.clear();
+        pickups.clear();
+        // without art a pickup would be invisible, so only debug mode (which outlines it) keeps it
+        level.weaponPickups().stream()
+                .filter(pickup -> debug || pickupArt.test(pickup.type()))
+                .forEach(pickups::add);
+        debugPickups = 0;
+        input.clearMouse();
         camera.follow(player.getX());
         screen = Screen.PLAYING;
     }
@@ -135,19 +197,43 @@ public final class GameSession {
             // as if something just in front of the player hit it
             player.takeDamage(DEBUG_DAMAGE, player.getX() + (player.isFacingRight() ? 100 : -100));
         }
+        if (debug && input.consumeJustPressed(KeyCode.F5)) {
+            // every weapon this survivor can use; pressing again adds ammunition
+            for (WeaponType type : WeaponType.values()) {
+                player.weapons().inventory().give(type);
+            }
+        }
+        if (debug && input.consumeJustPressed(KeyCode.F6)) {
+            double x = player.getX() + (player.isFacingRight() ? 1 : -1) * DEBUG_TARGET_DISTANCE;
+            addTarget(new PracticeTarget(new Hitbox(x - 30, GameConfig.GROUND_Y - 132, 60, 132),
+                    DEBUG_TARGET_HEALTH));
+        }
+        if (debug && input.consumeJustPressed(KeyCode.F7)) {
+            // SMG, shotgun and rifle in turn, placed just ahead so they have to be walked into
+            WeaponType[] types = WeaponType.values();
+            WeaponType type = types[1 + debugPickups++ % (types.length - 1)];
+            double x = player.getX() + (player.isFacingRight() ? 1 : -1) * DEBUG_PICKUP_DISTANCE;
+            pickups.add(new WeaponPickup(type, x));
+        }
+        Optional<Shot> shot = Optional.empty();
         // a hit or death needs the normal update, so the diagnostic pauses while either is in progress
         if (runDiagnosticMode && !player.health().isDead() && !player.health().isInvulnerable()) {
             player.updateStationaryRunDiagnostic(deltaSeconds);
         } else {
-            player.update(deltaSeconds, readIntent(), GameConfig.GROUND_Y,
+            shot = player.update(deltaSeconds, readIntent(), readWeaponIntent(), GameConfig.GROUND_Y,
                     PLAYER_MARGIN_X, level.width() - PLAYER_MARGIN_X);
         }
+        collectPickups();
+        projectiles.update(deltaSeconds, targets, level.width());
+        shot.ifPresent(projectiles::spawn);   // added after moving, so it is first seen at the muzzle
+        targets.removeIf(target -> !target.isAlive());
         camera.follow(player.getX());
 
         if (player.isDeathAnimationFinished()) {
             deadSeconds += deltaSeconds;
             if (deadSeconds >= player.getConfiguration().rules().deathHoldSeconds()) {
                 screen = Screen.GAME_OVER;
+                projectiles.clear();
             }
         }
     }
@@ -166,6 +252,23 @@ public final class GameSession {
         return new PlayerIntent(move, jump, crouch);
     }
 
+    /** A pickup that gives nothing (wrong survivor, or ammunition already full) stays where it is. */
+    private void collectPickups() {
+        if (player.health().isDead()) {
+            return;
+        }
+        pickups.removeIf(pickup -> player.hitbox().intersects(pickup.bounds(GameConfig.GROUND_Y))
+                && player.weapons().collect(pickup.type()));
+    }
+
+    private WeaponIntent readWeaponIntent() {
+        // consume both, so neither press is left over for a later frame
+        boolean pressed = input.consumeJustPressed(KeyCode.J) | input.consumeMouseJustPressed();
+        boolean held = input.isDown(KeyCode.J) || input.isMouseDown();
+        return new WeaponIntent(pressed, held,
+                input.consumeJustPressed(KeyCode.R), input.consumeJustPressed(KeyCode.Q));
+    }
+
     private void updateGameOver(double deltaSeconds) {
         levelSeconds += deltaSeconds;
         if (input.consumeJustPressed(KeyCode.ENTER)) {
@@ -178,6 +281,9 @@ public final class GameSession {
         player = null;
         selection.clear();
         input.releaseAll();
+        projectiles.clear();
+        targets.clear();
+        pickups.clear();
         levelSeconds = 0;
         deadSeconds = 0;
         runDiagnosticMode = false;

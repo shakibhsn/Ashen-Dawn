@@ -72,7 +72,16 @@ public class PlayerAnimationController {
             // each character has a different number of hurt frames; all must fit the same reaction time
             speed = animation.getTotalSeconds() / config.rules().hurtSeconds();
         }
-        animation.update(deltaSeconds, speed);
+        if (currentState != PlayerState.SHOOT) {   // shooting frames follow the shot, see showShot
+            animation.update(deltaSeconds, speed);
+        }
+    }
+
+    /** Sets the shoot animation to where it should be this long after the last shot. */
+    void showShot(double secondsSinceShot) {
+        if (currentState == PlayerState.SHOOT) {
+            animations.get(PlayerState.SHOOT).seek(secondsSinceShot);
+        }
     }
 
     private void show(PlayerState state) {

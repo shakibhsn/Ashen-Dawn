@@ -65,7 +65,18 @@ The existing male player asset set contains separate weapon-arm artwork for:
 - Shotgun.
 - Rifle.
 
-Weapon mechanics, damage, ammunition, fire rate, recoil, reload timing, and unlock progression are not implemented.
+Firing, damage, ammunition and reloading are implemented. Unlock rules (approved 2026-12-31):
+
+- The male starts with the pistol. SMG, shotgun and rifle are unlocked by level pickups.
+- Locked weapons cannot be selected with Q.
+- A first pickup unlocks the weapon with a full magazine and half its maximum reserve, and equips it.
+- A repeat pickup adds one magazine to the reserve without changing the weapon in hand. It stays on the ground if the reserve is full.
+- A new game resets unlocks and ammunition.
+- The female is rifle-only.
+
+Level 1 places the SMG at x=1700, the shotgun at x=2900 and the rifle at x=4220. Positions are in
+`Level01`; art is `assets/weapons/pickup_<weapon>.png`, drawn at 0.13 scale. A normal game leaves out
+any pickup whose art is missing.
 
 Existing melee slash and muzzle flash FX are art assets, not connected gameplay systems.
 

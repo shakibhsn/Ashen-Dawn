@@ -43,6 +43,29 @@ public final class AssetManager {
         }
     }
 
+    /** A cached copy of an image smoothly resized to {@code width}, keeping its proportions. */
+    public static Image getImage(String resourcePath, double width) {
+        String key = resourcePath + "@" + width;
+        Image cached = IMAGE_CACHE.get(key);
+        if (cached != null) {
+            return cached;
+        }
+
+        try (InputStream in = AssetManager.class.getResourceAsStream(resourcePath)) {
+            if (in == null) {
+                throw new IllegalStateException("Image asset not found on classpath: " + resourcePath);
+            }
+            Image image = new Image(in, width, 0, true, true);
+            if (image.isError()) {
+                throw new IllegalStateException("Failed to decode image asset: " + resourcePath, image.getException());
+            }
+            IMAGE_CACHE.put(key, image);
+            return image;
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to load image asset: " + resourcePath, e);
+        }
+    }
+
     /**
      * Checks whether a classpath resource exists without throwing.
      */

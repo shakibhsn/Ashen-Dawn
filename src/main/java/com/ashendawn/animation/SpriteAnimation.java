@@ -78,6 +78,14 @@ public class SpriteAnimation {
         finished = false;
     }
 
+    /** Jumps to the frame shown this long after starting. Once it has played through, back to the first. */
+    public void seek(double seconds) {
+        reset();
+        if (seconds < getTotalSeconds()) {
+            update(seconds);
+        }
+    }
+
     /** Plays from the current frame back to the first. Returns true once the first frame has had its time. */
     public boolean stepBackwards(double deltaSeconds) {
         finished = false;   // so it can play forwards again if interrupted

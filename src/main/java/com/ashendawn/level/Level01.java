@@ -1,5 +1,7 @@
 package com.ashendawn.level;
 
+import com.ashendawn.combat.WeaponPickup;
+import com.ashendawn.combat.WeaponType;
 import com.ashendawn.level.LevelDefinition.Effects;
 import com.ashendawn.level.LevelDefinition.Layer;
 import com.ashendawn.level.LevelDefinition.Prop;
@@ -38,7 +40,12 @@ public final class Level01 {
             new Effects("effects/fx_small_fire_anim_strip.png", 1120,
                     "effects/fx_smoke.png", 2300,
                     "effects/fx_ground_fog.png",
-                    "effects/fx_floating_ash.png"));
+                    "effects/fx_floating_ash.png"),
+            // Weapon pickups, in the order the survivor reaches them, each on open road between props.
+            // A normal game shows one only if its art exists (WeaponPickup.imagePath).
+            List.of(new WeaponPickup(WeaponType.SMG, 1700),        // barricade to crates
+                    new WeaponPickup(WeaponType.SHOTGUN, 2900),    // hydrant to garbage pile
+                    new WeaponPickup(WeaponType.RIFLE, 4220)));    // trash bin to road debris
 
     private static Prop prop(String name, int width, int height, double x, double scale,
                              int contentBottom, double baseline) {
